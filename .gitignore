@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+client/dist/
+server/dist/
+
+# Environment variables (contains secrets)
+server/.env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.kiro/
+*.suo
+*.user
+
+# Uploads (user-generated content)
+uploads/
+
+# Generated files
+server/generated.pptx
+server/*.pptx
+
+# QR cache
+libs/phpqrcode/cache/
+libs/phpqrcode/temp/

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POST METRIC PROFESSIONAL GIRLS HOSTEL - Gate Pass System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f2e 0%, #0d1b4b 50%, #0a1628 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* ── TOP BANNER ── */
+        .top-banner {
+            background: linear-gradient(90deg, #1a237e, #283593, #1a237e);
+            border-bottom: 3px solid #ffd700;
+            padding: 14px 0;
+            text-align: center;
+        }
+        .top-banner .hostel-icon {
+            font-size: 2.8rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .top-banner h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ffd700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            margin-bottom: 4px;
+        }
+        .top-banner p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 1px;
+        }
+        .top-banner .badge-campus {
+            display: inline-block;
+            background: rgba(255,215,0,0.15);
+            border: 1px solid rgba(255,215,0,0.4);
+            color: #ffd700;
+            font-size: 0.78rem;
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(5, 10, 30, 0.95) !important;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff !important;
+        }
+        .navbar-brand .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .nav-link { color: rgba(255,255,255,0.65) !important; font-size: 0.9rem; }
+        .nav-link:hover { color: #fff !important; }
+        .btn-signin {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .btn-signin:hover { opacity: 0.85; color: #fff; }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 70px 0 50px;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+        .hero h2 span { color: #3b82f6; }
+        .hero p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+        .btn-get-started {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            margin-right: 12px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .btn-get-started:hover { transform: translateY(-2px); opacity: 0.9; color: #fff; }
+        .btn-outline-hero {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 13px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-outline-hero:hover { border-color: #fff; color: #fff; }
+
+        /* ── PORTAL CARDS ── */
+        .portal-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+            color: #fff;
+        }
+        .portal-card:hover {
+            background: rgba(255,255,255,0.09);
+            transform: translateX(4px);
+            color: #fff;
+        }
+        .portal-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .portal-card .arrow { margin-left: auto; color: rgba(255,255,255,0.3); font-size: 1.2rem; }
+
+        /* ── STATS ── */
+        .stats-section {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .stat-box .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+        .stat-box .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* ── FEATURES ── */
+        .features-section { padding: 60px 0; }
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 28px 24px;
+            height: 100%;
+            transition: background 0.2s;
+        }
+        .feature-card:hover { background: rgba(255,255,255,0.07); }
+        .feature-card .f-icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .feature-card h5 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .steps-section { padding: 60px 0; background: rgba(0,0,0,0.2); }
+        .step-card {
+            text-align: center;
+            padding: 24px 16px;
+        }
+        .step-num {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 0 auto 16px;
+        }
+        .step-card h5 { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+        .step-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin: 0; }
+        .step-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 1.5rem;
+            padding-top: 24px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 28px 0;
+            text-align: center;
+        }
+        footer .hostel-footer-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin: 0; }
+
+        /* ── SECTION TITLE ── */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .section-title p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.45);
+        }
+        .divider {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            border-radius: 2px;
+            margin: 10px auto 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── TOP BANNER ── -->
+    <div class="top-banner">
+        <span class="hostel-icon">🏫</span>
+        <h1>POST METRIC PROFESSIONAL GIRLS HOSTEL</h1>
+        <p>PHQ Campus, Dharwad</p>
+        <span class="badge-campus">📍 Dharwad, Karnataka</span>
+    </div>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon">🔐</div>
+                Gate Pass System
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span style="color:#fff;font-size:1.4rem;">☰</span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav me-auto ms-4">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portals">Portals</a></li>
+                </ul>
+                <a href="client/index.html" class="btn-signin">Sign In →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2>
+                        Automated Gate Pass<br/>
+                        System Using<br/>
+                        <span>Dynamic One-Time<br/>QR Code</span>
+                    </h2>
+                    <p>
+                        A secure and modern gate pass management system for
+                        POST METRIC PROFESSIONAL GIRLS HOSTEL, PHQ Campus Dharwad.
+                        Streamlined access control with real-time QR verification.
+                    </p>
+                    <a href="client/index.html" class="btn-get-started">Get Started</a>
+                    <a href="#how-it-works" class="btn-outline-hero">How It Works</a>
+                </div>
+                <div class="col-lg-6" id="portals">
+                    <a href="client/index.html" class="portal-card">
+                        <div class="portal-icon" style="background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.4);">🎓</div>
+                        <div>
+                            <div style="font-weight:700;font-size:1rem;">Student Portal</div>
+                            <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:2px;">Apply for gate pass & view QR code</div>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+                    <a href="client/index.html" class="portal-card">
+                        <div class="portal-icon" style="background:rgba(6,182,212,0.2);border:1px solid rgba(6,182,212,0.4);">🏠</div>
+                        <div>
+                            <div style="font-weight:700;font-size:1rem;">Warden Portal</div>
+                            <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:2px;">Approve/reject requests & monitor students</div>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+                    <a href="client/index.html" class="portal-card">
+                        <div class="portal-icon" style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.4);">🔒</div>
+                        <div>
+                            <div style="font-weight:700;font-size:1rem;">Security Portal</div>
+                            <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:2px;">Scan QR codes at exit & entry gate</div>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+                    <a href="client/index.html" class="portal-card">
+                        <div class="portal-icon" style="background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.4);">⚙️</div>
+                        <div>
+                            <div style="font-weight:700;font-size:1rem;">Admin Portal</div>
+                            <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:2px;">Manage students, history & settings</div>
+                        </div>
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-num">4</div><div class="stat-label">User Roles</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-num" style="color:#10b981;">QR</div><div class="stat-label">One-Time Codes</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-num" style="color:#f59e0b;">24/7</div><div class="stat-label">Real-Time Monitoring</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-box"><div class="stat-num" style="color:#8b5cf6;">📧</div><div class="stat-label">Parent Notifications</div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── FEATURES ── -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h3>Key Features</h3>
+                <p>Everything you need for secure hostel gate pass management</p>
+                <div class="divider"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">🔑</span>
+                        <h5>Dynamic QR Codes</h5>
+                        <p>One-time use QR codes — valid for exit and return, expire after use for maximum security.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">📧</span>
+                        <h5>Parent Notifications</h5>
+                        <p>Instant email alerts to parents on approval, exit, and safe return of students.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">📡</span>
+                        <h5>Real-Time Monitoring</h5>
+                        <p>Warden dashboard shows all students currently outside the hostel with overdue alerts.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">🛡️</span>
+                        <h5>Role-Based Access</h5>
+                        <p>Separate secure portals for students, wardens, security staff, and administrators.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">📋</span>
+                        <h5>Audit Trail</h5>
+                        <p>Complete history of every gate pass with timestamps and status changes logged.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="feature-card">
+                        <span class="f-icon">⚡</span>
+                        <h5>Instant Approval</h5>
+                        <p>Wardens approve or reject requests with one click. QR code generated automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="steps-section" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h3>How It Works</h3>
+                <p>Simple 4-step process from request to return</p>
+                <div class="divider"></div>
+            </div>
+            <div class="row align-items-start">
+                <div class="col-6 col-md-3">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <h5>Student Applies</h5>
+                        <p>Student submits a gate pass request with destination and return time.</p>
+                    </div>
+                </div>
+                <div class="col-md-auto d-none d-md-flex"><div class="step-arrow">→</div></div>
+                <div class="col-6 col-md-3">
+                    <div class="step-card">
+                        <div class="step-num" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">02</div>
+                        <h5>Warden Approves</h5>
+                        <p>Warden reviews and approves the request from their dashboard.</p>
+                    </div>
+                </div>
+                <div class="col-md-auto d-none d-md-flex"><div class="step-arrow">→</div></div>
+                <div class="col-6 col-md-3">
+                    <div class="step-card">
+                        <div class="step-num" style="background:linear-gradient(135deg,#10b981,#059669);">03</div>
+                        <h5>QR Generated</h5>
+                        <p>A unique one-time QR code is generated for the student automatically.</p>
+                    </div>
+                </div>
+                <div class="col-md-auto d-none d-md-flex"><div class="step-arrow">→</div></div>
+                <div class="col-6 col-md-3">
+                    <div class="step-card">
+                        <div class="step-num" style="background:linear-gradient(135deg,#f59e0b,#d97706);">04</div>
+                        <h5>Gate Scan</h5>
+                        <p>Security scans QR on exit and again on return to complete the pass.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="client/index.html" class="btn-get-started" style="font-size:1rem;padding:14px 40px;">
+                    🚀 Launch Gate Pass System
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <div class="hostel-footer-name">🏫 POST METRIC PROFESSIONAL GIRLS HOSTEL — PHQ CAMPUS, DHARWAD</div>
+            <p>Automated Gate Pass System &nbsp;|&nbsp; Powered by Dynamic QR Technology</p>
+            <p style="margin-top:6px;">© 2025 All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
